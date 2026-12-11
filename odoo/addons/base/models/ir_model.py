@@ -1661,7 +1661,10 @@ class IrModelInherit(models.Model):
                 ]
 
                 for item in items:
-                    module_mapping[item].add(cls._module)
+                    # A parent missing from ir_model (its module's code is newer than its
+                    # database rows) cannot be reflected: parent_id is required.
+                    if item[0] and item[1]:
+                        module_mapping[item].add(cls._module)
 
         if not module_mapping:
             return

@@ -39,7 +39,7 @@ class _SQLMeta(type):
     @staticmethod
     def identifier(name: str, subname: str | None = None, to_flush: Field | None = None) -> SQL:
         """ Return an SQL object that represents an identifier. """
-        assert name.isidentifier() or IDENT_RE.match(name), f"{name!r} invalid for SQL.identifier()"
+        assert name and (name.isidentifier() or IDENT_RE.match(name)), f"{name!r} invalid for SQL.identifier()"
         if subname is None:
             return SQL(f'"{name}"', to_flush=to_flush)  # pylint: disable=sql-injection
         assert subname.isidentifier() or IDENT_RE.match(subname), f"{subname!r} invalid for SQL.identifier()"
