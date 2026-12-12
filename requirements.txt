@@ -3,9 +3,9 @@
 asn1crypto==1.5.1 ; python_version >= '3.11'
 Babel==2.10.3 ; python_version >= '3.11' and python_version < '3.13'
 Babel==2.17.0 ; python_version >= '3.13'
-cbor2==5.6.2 ; python_version >= '3.12'
+cbor2==5.9.0 ; python_version >= '3.12'  # [numa] security: >= 5.9.0, decoder DoS / memory corruption on crafted CBOR (passkeys)
 chardet==5.2.0 ; python_version >= '3.11'
-cryptography==42.0.8 ; python_version >= '3.12'  # (Noble) min 41.0.7, pinning 42.0.8 for security fixes
+cryptography==50.0.2 ; python_version >= '3.12'  # [numa] security: >= 50.0.0 closes the bundled-OpenSSL, 46.0.5/46.0.6, 49.0.0 (X.509 chain / name constraints) and 50.0.0 (PKCS#7 decrypt) advisories; pairs with pyopenssl 26.4.0
 docutils==0.20.1 ; python_version >= '3.11'
 freezegun==1.2.1 ; python_version >= '3.11' and python_version < '3.13'
 freezegun==1.5.1 ; python_version >= '3.13'
@@ -16,8 +16,8 @@ greenlet==3.0.3 ; sys_platform != 'win32' and python_version >= '3.12' and pytho
 greenlet==3.1.1 ; sys_platform != 'win32' and python_version >= '3.13' and python_version < '3.14'  # (Trixie)
 greenlet==3.3.2 ; sys_platform != 'win32' and python_version >= '3.14'  # (Resolute)
 h11==0.16.0  # packaged as 0.14.0~1 on debian/ubuntu, ~1 is a CVE patch, 0.16.0 has the patch.
-idna==3.6 ; python_version >= '3.12'
-Jinja2==3.1.2 ; python_version > '3.10'
+idna==3.20 ; python_version >= '3.12'  # [numa] security: >= 3.15 (encode() DoS); 3.20 because httpx2 (numa_ai / numa_mcp) requires idna >= 3.18
+Jinja2==3.1.6 ; python_version > '3.10'  # [numa] security: >= 3.1.6, sandbox escapes (|attr, str.format) and xmlattr injection
 libsass==0.22.0 ; python_version >= '3.11'  # (Noble) Mostly to have a wheel package
 lxml==5.2.1; python_version >= '3.12' and python_version < '3.13'  # (Noble - removed html clean)
 lxml==5.4.0; python_version >= '3.13' and python_version < '3.14'  # (Trixie)
@@ -28,14 +28,12 @@ num2words==0.5.13 ; python_version >= '3.12'
 ofxparse==0.21
 openpyxl==3.1.2 ; python_version >= '3.12'
 passlib==1.7.4 # min version = 1.7.2 (Focal with security backports)
-Pillow==10.2.0 ; python_version >= '3.12' and python_version < '3.13'  # (Noble) Mostly to have a wheel package
-Pillow==11.1.0 ; python_version >= '3.13' and python_version < '3.14'  # (Trixie)
-Pillow==12.1.1 ; python_version >= '3.14'  # (Resolute)
+Pillow==13.0.0 ; python_version >= '3.12'  # [numa] security: >= 13.0.0, heap overflows in JPEG/FPX decoding
 polib==1.1.1
 psutil==5.9.8 ; python_version >= '3.12' # (Noble) Mostly to have a wheel package
 psycopg2==2.9.9 ; python_version >= '3.12' and python_version < '3.13' # (Noble)
 psycopg2==2.9.10 ; python_version >= '3.13' # (Trixie)
-pyopenssl==24.1.0 ; python_version >= '3.12' # (Noble) min 23.2.0, pinned for compatibility with cryptography==42.0.8 and security patches
+pyopenssl==26.4.0 ; python_version >= '3.12'  # [numa] security: >= 26.0.0 closes its advisories; 26.4.0 is the release that accepts cryptography 50 (49 <= cryptography < 51)
 # [numa] pypdf for every Python: PyPDF2 is unmaintained and pypdf < 6.21.2 has many
 # denial-of-service advisories on crafted PDFs (uploaded bills, attachments).
 pypdf==6.21.4
@@ -49,15 +47,14 @@ python-stdnum==2.2 ; python_version >= '3.14'  # (Resolute)
 pyusb==1.2.1
 qrcode==7.4.2 ; python_version >= '3.11'
 reportlab==4.1.0 ; python_version >= '3.12' # (Noble) Mostly to have a wheel package
-requests==2.31.0 ; python_version >= '3.11' # (Noble)
+requests==2.33.1 ; python_version >= '3.11'  # [numa] security: >= 2.33.0 (2.32.x still has the extract_zipped_paths advisory; also .netrc leak, verify=False reuse)
 rjsmin==1.2.0 ; python_version >= '3.11'
 rl-renderPM==4.0.3 ; sys_platform == 'win32' and python_version >= '3.12'  # Needed by reportlab 4.1.0 but included in deb package
 tzdata; sys_platform == 'win32'  # no version pinning to keep it updated, assume *nix have tzdata (it's a dep of python on debian, fedora, and arch)
-urllib3==2.0.7  ; python_version >= '3.12'  # (Noble) Compatibility with cryptography
+urllib3==2.8.0 ; python_version >= '3.12'  # [numa] security: >= 2.8.0, redirect/proxy header leaks and streaming decompression bombs
 vobject==0.9.6.1 ; python_version < '3.14'
 vobject==0.9.9 ; python_version >= '3.14'  # (Resolute)
-Werkzeug==3.0.1 ; python_version >= '3.12'  # (Noble) Avoid deprecation warnings
+Werkzeug==3.0.6 ; python_version >= '3.12'  # [numa] security: >= 3.0.6, multipart/form-data resource exhaustion (the 3.1.x safe_join advisories are Windows-only)
 xlrd==2.0.1 ; python_version >= '3.12'
 XlsxWriter==3.1.9 ; python_version >= '3.12'
-zeep==4.2.1 ; python_version >= '3.11' and python_version < '3.13'
-zeep==4.3.1 ; python_version >= '3.13'
+zeep==4.3.3 ; python_version >= '3.11'  # [numa] security: >= 4.3.3, Settings.forbid_external not enforced (SSRF); used by the ARCA web services
